@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Scam Signal Explainer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Scam Signal Explainer</h1>
+      <p>
+        Paste a text message, e-mail or chat message. The tool highlights common scam techniques and
+        explains each one in plain language. Everything runs in your browser; nothing is sent anywhere.
+      </p>
+    </header>
+
+    <main>
+      <section aria-labelledby="input-heading">
+        <h2 id="input-heading">Message</h2>
+        <label for="message" class="visually-hidden">Message to check</label>
+        <textarea id="message" rows="7" placeholder="Paste a message here (English or German)"></textarea>
+        <div class="examples">
+          <span>Try an example:</span>
+          <button type="button" data-example="parcel">Parcel fee</button>
+          <button type="button" data-example="bank">Bank (German)</button>
+          <button type="button" data-example="family">"Hi Mum"</button>
+          <button type="button" data-example="legit">Normal message</button>
+        </div>
+      </section>
+
+      <section aria-labelledby="result-heading">
+        <h2 id="result-heading">What the tool noticed</h2>
+        <p id="summary" class="summary" role="status" aria-live="polite"></p>
+        <div id="highlighted" class="highlighted" aria-label="Message with highlighted warning signs"></div>
+        <ul id="signals" class="signals"></ul>
+      </section>
+
+      <details>
+        <summary>Choose which signals to show</summary>
+        <fieldset id="toggles">
+          <legend class="visually-hidden">Signal categories</legend>
+        </fieldset>
+      </details>
+
+      <aside class="disclaimer">
+        <strong>This is a learning aid, not a guarantee.</strong> A message without warning signs can still be a
+        scam, and a real message can contain some of these words. When in doubt, contact the organisation through
+        its official website or app. In Germany, the consumer advice centres
+        (<a href="https://www.verbraucherzentrale.de/" rel="noopener">Verbraucherzentrale</a>) collect and warn about
+        current phishing messages.
+      </aside>
+    </main>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
