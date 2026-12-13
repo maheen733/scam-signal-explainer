@@ -45,6 +45,21 @@ export function hostnameOf(raw) {
   }
 }
 
+/**
+ * True if the link hides its real destination behind an "@", as in
+ * https://www.sparkasse.de@evil.example/login. Browsers treat everything
+ * before the "@" as a user name and open evil.example.
+ */
+export function hasUserInfo(raw) {
+  const withScheme = /^https?:\/\//i.test(raw) ? raw : `http://${raw}`;
+  try {
+    const url = new URL(withScheme);
+    return url.username !== '' || url.password !== '';
+  } catch {
+    return false;
+  }
+}
+
 /** The registrable part of a hostname, simplified to its last two labels. */
 function baseDomain(host) {
   const parts = host.split('.');
@@ -125,7 +140,11 @@ export function analyze(text, options = {}) {
   if (!disabled.has('link')) {
     for (const m of text.matchAll(URL_RE)) {
       const host = hostnameOf(m[0]);
-      for (const reason of inspectHost(host)) {
+      const reasons = inspectHost(host);
+      if (hasUserInfo(m[0])) {
+        reasons.unshift(`The part before "@" is only decoration: this link really opens "${host}".`);
+      }
+      for (const reason of reasons) {
         signals.push({
           category: 'link',
           start: m.index,

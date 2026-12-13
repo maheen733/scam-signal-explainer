@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { analyze, inspectHost, editDistance, segments, hostnameOf } from '../src/analyze.js';
+import { analyze, inspectHost, hasUserInfo, editDistance, segments, hostnameOf } from '../src/analyze.js';
 
 test('edit distance', () => {
   assert.equal(editDistance('paypal', 'paypa1'), 1);
@@ -70,6 +70,14 @@ test('official and unrelated hosts produce no link signal', () => {
   assert.deepEqual(inspectHost('www.paypal.com'), []);
   assert.deepEqual(inspectHost('uni-siegen.de'), []);
   assert.deepEqual(inspectHost('shipping-update.com'), []);
+});
+
+test('"@" trick hides the real destination', () => {
+  const r = analyze('Bitte bestätigen: https://www.sparkasse.de@login-check.example/konto');
+  assert.ok(r.categories.includes('link'));
+  assert.ok(r.signals.some((s) => /really opens "login-check\.example"/.test(s.reason)));
+  assert.equal(hasUserInfo('https://www.sparkasse.de/konto'), false);
+  assert.equal(hasUserInfo('www.sparkasse.de@evil.example'), true);
 });
 
 test('hostname parsing accepts bare www links', () => {

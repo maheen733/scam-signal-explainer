@@ -24,7 +24,7 @@ Most anti-phishing tools give a verdict ("spam" / "not spam") without saying why
 | Too good to be true | "you have won", "claim your refund", "Gewinnspiel" |
 | Threat or fear | "your account has been suspended", "gesperrt", "Inkasso" |
 | Secrecy / channel switch | "don't tell", "Hi Mum, new number", "schreib mir auf WhatsApp" |
-| Suspicious link | look-alike domains (`paypa1.com`), brand name in a foreign domain (`paypal.com.secure-login.net`), raw IP addresses, punycode, URL shorteners, frequently abused endings (`.top`, `.xyz`) |
+| Suspicious link | look-alike domains (`paypa1.com`), brand name in a foreign domain (`paypal.com.secure-login.net`), raw IP addresses, the "@" trick (`sparkasse.de@login-check.example`), punycode, URL shorteners, frequently abused endings (`.top`, `.xyz`) |
 
 ### Scoring
 
